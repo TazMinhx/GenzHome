@@ -1,0 +1,216 @@
+options:
+	prefix: <##7BFB09>&lNHÀ
+	color1: &a
+	color2: &e
+	color3: &e
+
+on join:
+	repair_homes(player)
+
+function repair_homes(p: player):
+	if {_p} has permission "home.member":
+		set {maxhome::%{_p}'s uuid%} to 1
+	if {_p} has permission "home.free":
+		set {maxhome::%{_p}'s uuid%} to 2
+	if {_p} has permission "home.vip":
+		set {maxhome::%{_p}'s uuid%} to 3
+	if {_p} has permission "home.mvp":
+		set {maxhome::%{_p}'s uuid%} to 4
+	if {_p} has permission "home.paradis":
+		set {maxhome::%{_p}'s uuid%} to 6
+	if {_p} has permission "home.paradis+":
+		set {maxhome::%{_p}'s uuid%} to 8
+	if {_p} has permission "home.king":
+		set {maxhome::%{_p}'s uuid%} to 9
+	if {_p} has permission "home.kingparadis+":
+		set {maxhome::%{_p}'s uuid%} to 10
+	if {_p} has permission "home.kingparadis+":
+		set {maxhome::%{_p}'s uuid%} to 11
+	if {_p} has permission "home.godparadis":
+		set {maxhome::%{_p}'s uuid%} to 12
+	if {_p} has permission "home.custom":
+		set {maxhome::%{_p}'s uuid%} to 14
+ 
+command homes:
+    trigger:
+        make executor execute command "home"
+
+command home:
+	aliases: home
+	trigger:
+		set {_homeGui} to chest inventory with 6 rows named "&8Homes"
+		set slots (integers between 10 and 16) of {_homeGui} to gray bed named "&7&lCHƯA ĐẶT NHÀ" with lore "&7Nhấn để tạo nhà."
+		set slots (integers between 28 and 34) of {_homeGui} to gray bed named "&7&lCHƯA ĐẶT NHÀ" with lore "&7Nhấn để tạo nhà."
+		set slots 19, 20, 21, 22, 23, 24 and 25 of {_homeGui} to red dye named "&7&lCHƯA ĐẶT NHÀ" with lore "&7Nhấn để tạo nhà."
+		set slots 37, 38, 39, 40, 41, 42 and 43 of {_homeGui} to red dye named "&7&lCHƯA ĐẶT NHÀ" with lore "&7Nhấn để tạo nhà."
+		if {homes::%uuid of player%::1} is set:
+			set slot 10 of {_homeGui} to red bed named "&x&9&8&f&d&0&f&lNHÀ 1" with lore "&fNhấn để dịch chuyển về nhà"
+			set slot 19 of {_homeGui} to lime dye named "&x&9&8&f&d&0&f&l&lNHÀ 1" with lore "&fNhấn để xoá nhà."
+		if {homes::%uuid of player%::2} is set:
+			set slot 11 of {_homeGui} to red bed named "&x&9&8&f&d&0&f&l&lNHÀ 2" with lore "&fNhấn để dịch chuyển về nhà"
+			set slot 20 of {_homeGui} to lime dye named "&x&9&8&f&d&0&f&l&lNHÀ 2" with lore "&fNhấn để xoá nhà."
+		if {homes::%uuid of player%::3} is set:
+			set slot 12 of {_homeGui} to red bed named "&x&9&8&f&d&0&f&l&lNHÀ 3" with lore "&fNhấn để dịch chuyển về nhà"
+			set slot 21 of {_homeGui} to lime dye named "&x&9&8&f&d&0&f&l&lNHÀ 3" with lore "&fNhấn để xoá nhà."
+		if {homes::%uuid of player%::4} is set:
+			set slot 13 of {_homeGui} to red bed named "&x&9&8&f&d&0&f&lNHÀ 4" with lore "&fNhấn để dịch chuyển về nhà"
+			set slot 22 of {_homeGui} to lime dye named "&x&9&8&f&d&0&f&lNHÀ 4" with lore "&fNhấn để xoá nhà."
+		if {homes::%uuid of player%::5} is set:
+			set slot 14 of {_homeGui} to red bed named "&x&9&8&f&d&0&f&lNHÀ 5" with lore "&fNhấn để dịch chuyển về nhà"
+			set slot 23 of {_homeGui} to lime dye named "&x&9&8&f&d&0&f&lNHÀ 5" with lore "&fNhấn để xoá nhà."
+		if {homes::%uuid of player%::6} is set:
+			set slot 15 of {_homeGui} to red bed named "&x&9&8&f&d&0&f&lNHÀ 6" with lore "&fNhấn để dịch chuyển về nhà"
+			set slot 24 of {_homeGui} to lime dye named "&x&9&8&f&d&0&f&lNHÀ 6" with lore "&fNhấn để xoá nhà."
+		if {homes::%uuid of player%::7} is set:
+			set slot 16 of {_homeGui} to red bed named "&x&9&8&f&d&0&f&lNHÀ 7" with lore "&fNhấn để dịch chuyển về nhà"
+			set slot 25 of {_homeGui} to lime dye named "&x&9&8&f&d&0&f&lNHÀ 7" with lore "&fNhấn để xoá nhà."
+		if {homes::%uuid of player%::8} is set:
+			set slot 28 of {_homeGui} to red bed named "&x&9&8&f&d&0&f&lNHÀ 8" with lore "&fNhấn để dịch chuyển về nhà"
+			set slot 37 of {_homeGui} to lime dye named "&x&9&8&f&d&0&f&lNHÀ 8" with lore "&fNhấn để xoá nhà."
+		if {homes::%uuid of player%::9} is set:
+			set slot 29 of {_homeGui} to red bed named "&x&9&8&f&d&0&f&lNHÀ 9" with lore "&fNhấn để dịch chuyển về nhà"
+			set slot 38 of {_homeGui} to lime dye named "&x&9&8&f&d&0&f&lNHÀ 9" with lore "&fNhấn để xoá nhà."
+		if {homes::%uuid of player%::10} is set:
+			set slot 30 of {_homeGui} to red bed named "&x&9&8&f&d&0&f&lNHÀ 10" with lore "&fNhấn để dịch chuyển về nhà"
+			set slot 39 of {_homeGui} to lime dye named "&x&9&8&f&d&0&f&lNHÀ 10" with lore "&fNhấn để xoá nhà."
+		if {homes::%uuid of player%::11} is set:
+			set slot 31 of {_homeGui} to red bed named "&x&9&8&f&d&0&f&lNHÀ 11" with lore "&fNhấn để dịch chuyển về nhà"
+			set slot 40 of {_homeGui} to lime dye named "&x&9&8&f&d&0&f&lNHÀ 11" with lore "&fNhấn để xoá nhà."
+		if {homes::%uuid of player%::12} is set:
+			set slot 32 of {_homeGui} to red bed named "&x&9&8&f&d&0&f&lNHÀ 12" with lore "&fNhấn để dịch chuyển về nhà"
+			set slot 41 of {_homeGui} to lime dye named "&x&9&8&f&d&0&f&lNHÀ 12" with lore "&fNhấn để xoá nhà."
+		if {homes::%uuid of player%::13} is set:
+			set slot 33 of {_homeGui} to red bed named "&x&9&8&f&d&0&f&lNHÀ 13" with lore "&fNhấn để dịch chuyển về nhà"
+			set slot 42 of {_homeGui} to lime dye named "&x&9&8&f&d&0&f&lNHÀ 13" with lore "&fNhấn để xoá nhà."
+		if {homes::%uuid of player%::14} is set:
+			set slot 34 of {_homeGui} to red bed named "&x&9&8&f&d&0&f&lNHÀ 14" with lore "&fNhấn để dịch chuyển về nhà"
+			set slot 43 of {_homeGui} to lime dye named "&x&9&8&f&d&0&f&lNHÀ 14" with lore "&fNhấn để xoá nhà."
+		open {_homeGui} to player
+
+on inventory click:
+	if name of event-inventory = "&8Homes":
+		cancel event
+		if clicked slot = 10:
+			homeTeleport(player, 1)
+		if clicked slot = 11:
+			homeTeleport(player, 2)
+		if clicked slot = 12:
+			homeTeleport(player, 3)
+		if clicked slot = 13:
+			homeTeleport(player, 4)
+		if clicked slot = 14:
+			homeTeleport(player, 5)
+		if clicked slot = 15:
+			homeTeleport(player, 6)
+		if clicked slot = 16:
+			homeTeleport(player, 7)
+		if clicked slot = 27:
+			homeTeleport(player, 8)
+		if clicked slot = 29:
+			homeTeleport(player, 9)
+		if clicked slot = 30:
+			homeTeleport(player, 10)
+		if clicked slot = 31:
+			homeTeleport(player, 11)
+		if clicked slot = 32:
+			homeTeleport(player, 12)
+		if clicked slot = 33:
+			homeTeleport(player, 13)
+		if clicked slot = 34:
+			homeTeleport(player, 14)
+		if clicked slot = 19:
+			homeCreate(player, 1)
+		if clicked slot = 20:
+			homeCreate(player, 2)
+		if clicked slot = 21:
+			homeCreate(player, 3)
+		if clicked slot = 22:
+			homeCreate(player, 4)
+		if clicked slot = 23:
+			homeCreate(player, 5)
+		if clicked slot = 24:
+			homeCreate(player, 6)
+		if clicked slot = 25:
+			homeCreate(player, 7)
+		if clicked slot = 37:
+			homeCreate(player, 8)
+		if clicked slot = 38:
+			homeCreate(player, 9)
+		if clicked slot = 39:
+			homeCreate(player, 10)
+		if clicked slot = 40:
+			homeCreate(player, 11)
+		if clicked slot = 41:
+			homeCreate(player, 12)
+		if clicked slot = 42:
+			homeCreate(player, 13)
+		if clicked slot = 43:
+			homeCreate(player, 14)
+	if name of event-inventory contains "&8Deleting home":
+		cancel event
+		if clicked slot = 11:
+			set {_name} to name of event-inventory
+			set {_name::*} to split {_name} at " "
+			homeDelete(player, {_name::3})
+			make player say "/home"
+		if clicked slot = 15:
+			make player say "/home"
+		if clicked slot = 22:
+			make player say "/home"
+
+command sethome:
+	trigger:
+		set {_t} to size of {homes::%player's uuid%::*}
+		add 1 to {_t}
+		homeCreate(player, {_t})
+
+command delhome <integer>:
+	trigger:
+		homeDelete(player, "%arg-1%")
+
+function Message(p: player, text: string):
+	send action bar {_text} to {_p}
+
+function homeCreate(p: player, integer: integer):
+	if {homes::%{_p}'s uuid%::%{_integer}%} is not set:
+		if size of {homes::%{_p}'s uuid%::*} = {maxhome::%{_p}'s uuid%}:
+			Message({_p}, "&x&f&d&3&a&0&fYou have already set the max amount of homes!")
+			send "&x&f&d&3&a&0&fBạn đã đầy số lượng nhà!" to {_p}
+			play sound "entity.villager.no" to {_p}
+		else:
+			set {homes::%{_p}'s uuid%::%{_integer}%} to location at {_p}
+			Message({_p}, "&x&9&8&f&d&0&fSethome set, Home %{_integer}%.")
+			make {_p} say "/home"
+		play sound "entity.experience_orb.pickup" to {_p}
+	else:
+		homeDeleteGui({_p}, {_integer})
+
+function homeDeleteGui(p: player, integer: integer):
+	if {homes::%{_p}'s uuid%::%{_integer}%} is set:
+		open chest inventory named "&8Deleting home %{_integer}%" to {_p}
+		set slot 11 of {_p}'s current inventory to lime wool named "&x&9&8&f&d&0&f&lXÁC NHẬN" with lore "&fNhấn để xác nhận."
+		set slot 15 of {_p}'s current inventory to red wool named "&x&f&d&3&a&0&f&lHUỶ" with lore "&fNhấn để huỷ."
+		set slot 22 of {_p}'s current inventory to barrier named "&x&f&d&3&a&0&f&lQUAY LẠI" with lore "&fNhấn để quay lại."
+	else:
+		Message({_p}, "&x&f&d&3&a&0&fNgôi nhà này không tồn tại.")
+		play sound "entity.villager.no" to {_p}
+			
+function homeDelete(p: player, integer: string):
+	Message({_p}, "&x&f&d&3&a&0&fBạn đã xoá nhà %{_integer}%.")
+	clear {homes::%{_p}'s uuid%::%{_integer}%}
+	remove 1 from {homes::%{_p}'s uuid%}
+	play sound "entity.experience_orb.pickup" to {_p}
+		
+function homeTeleport(p: player, integer: integer):
+	if {homes::%{_p}'s uuid%::%{_integer}%} is set:
+		set {_loc} to location of {_p}
+		loop 5 times:
+			play sound "entity.enderman.teleport" to {_p}
+			Message({_p}, "&x&9&8&f&d&0&fDịch chuyển trong %6-loop-value% giây. Đừng di chuyển")
+				Message({_p}, "&x&f&d&3&a&0&fDịch chuyển đã bị huỷ vì bạn đã di chuyển")
+				stop
+			wait 1 second
+		teleport {_p} to {homes::%{_p}'s uuid%::%{_integer}%}
+		Message({_p}, "&x&9&8&f&d&0&fBạn đã dịch chuyển về nhà")
+	else:
+		homeDeleteGui({_p}, {_integer})
